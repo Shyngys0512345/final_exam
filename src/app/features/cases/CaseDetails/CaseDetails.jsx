@@ -6,6 +6,7 @@ import { Link, useParams } from "react-router";
 import {
   loadCaseById,
   loadCaseLog,
+  updateCaseState,
   selectCurrentCase,
   selectCaseDetailsError,
   selectCaseDetailsStatus,
@@ -52,6 +53,27 @@ export default function CaseDetails() {
 
   const title = useMemo(() => (id ? `Case ${id}` : "Case details"), [id]);
 
+  const handleSave = async () => {
+    try {
+      await dispatch(
+        updateCaseState({
+          caseId: id,
+          state: nextState,
+          comment: nextComment,
+        })
+      ).unwrap();
+
+      // Optionally reload logs if backend adds a log entry
+      dispatch(loadCaseLog(id));
+
+      dispatch(resetChangeStatusUI());
+      dispatch(closeChangeStatus());
+    } catch (err) {
+      console.error("Failed to update case:", err);
+      alert(`Failed to update case: ${err}`);
+    }
+  };
+
   return (
     <Card>
       {isLoading && <Loader text="Loading case…" />}
@@ -90,7 +112,11 @@ export default function CaseDetails() {
           </Row>
 
           <div className="panel">
-            <select className="select" value={nextState} onChange={(e) => dispatch(setNextState(e.target.value))}>
+            <select
+              className="select"
+              value={nextState}
+              onChange={(e) => dispatch(setNextState(e.target.value))}
+            >
               <option value="open">Open</option>
               <option value="in_progress">In progress</option>
               <option value="resolved">Resolved</option>
@@ -110,6 +136,8 @@ export default function CaseDetails() {
             Selected: <b>{nextState}</b>
             {nextComment && <> • Comment length: <b>{nextComment.length}</b></>}
           </div>
+
+          <Button onClick={handleSave}>Save</Button>
         </div>
       </Drawer>
 

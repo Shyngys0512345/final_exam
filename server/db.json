@@ -4,7 +4,7 @@
       "id": "c1",
       "title": "Delivery tracking number missing",
       "description": "Happens for VIP customers. Started today.",
-      "state": "in_progress",
+      "state": "waiting_customer",
       "severity": "high",
       "customer": {
         "name": "Timur Brown",
@@ -33,7 +33,7 @@
         "type": "status_change"
       },
       "createdAt": "2025-12-02T13:08:22.000Z",
-      "updatedAt": "2025-12-25T18:48:03.734Z"
+      "updatedAt": "2025-12-26T05:38:57.589Z"
     },
     {
       "id": "c2",
@@ -32366,6 +32366,24 @@
       "to": "in_progress",
       "note": "had to reinvestigate",
       "createdAt": "2025-12-25T18:48:03.734Z"
+    },
+    {
+      "id": "cl_1766727524493_3915d11624562",
+      "caseId": "c1",
+      "action": "status_changed",
+      "from": "in_progress",
+      "to": "resolved",
+      "note": null,
+      "createdAt": "2025-12-26T05:38:44.483Z"
+    },
+    {
+      "id": "cl_1766727537598_c299105565d69",
+      "caseId": "c1",
+      "action": "status_changed",
+      "from": "resolved",
+      "to": "waiting_customer",
+      "note": null,
+      "createdAt": "2025-12-26T05:38:57.589Z"
     }
   ]
 }
